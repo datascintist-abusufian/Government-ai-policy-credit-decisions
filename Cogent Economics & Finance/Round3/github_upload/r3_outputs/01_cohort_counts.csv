@@ -1,6 +1,0 @@
-period,loans,charged_off,fully_paid,unresolved,charge_off_%_low,charge_off_%_high
-train,143606,17883,125657,66,12.453,12.499
-select,56559,8390,48169,0,14.834,14.834
-calibrate,64207,9874,54333,0,15.378,15.378
-threshold,54794,7921,46872,1,14.456,14.458
-test,107548,15975,91550,23,14.854,14.875
