@@ -1,0 +1,171 @@
+{
+  "rules": "Round 3, step 03: recalibrate, set thresholds, then lock the design.\n\nUsage:  python r3_03_calibrate_threshold.py\n\nThe test loans (Sep-Dec 2015) are dropped as soon as the file is loaded.\n\nRULES FIXED BEFORE RUNNING\n  Recalibration  logit(P(y=1)) = a + b*logit(raw), fitted on Apr-Jun 2015 only.\n  Policy         a loan is declined if its recalibrated risk >= threshold.\n  Loan value     cash received - collection fee - amount lent (undiscounted, before\n                 investor fees). A declined loan is worth 0.\n  Main threshold the value-maximising threshold on Jul-Aug 2015 at a 0% required\n                 return. \"Decline nothing\" is always one of the options.\n  Sensitivity    (a) break-even threshold G/(G+L), with G = mean gain on repaid and\n                 L = mean loss on charged-off loans in Apr-Jun 2015;\n                 (b) capacity limits: the riskiest 5%, 10% and 20% of Jul-Aug 2015;\n                 (c) required returns of 5% and 10% of the amount lent.\n",
+  "main_models": [
+    "histgb",
+    "logistic"
+  ],
+  "other_models": [
+    "mlp",
+    "scorecard",
+    "grade_only",
+    "rate_only",
+    "histgb_wide"
+  ],
+  "models": {
+    "histgb": {
+      "recalibration": [
+        0.3029637409337403,
+        1.0155594576519305
+      ],
+      "thresholds": {
+        "value_return_0%": 0.33657949842023926,
+        "value_return_5%": 0.2526400195490061,
+        "value_return_10%": 0.018121282098168247,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.2735971260676749,
+        "capacity_10%": 0.2418019228577185,
+        "capacity_20%": 0.20523901425234903
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.3262583101279697,
+        0.3383549112287565,
+        0.386323325521369
+      ]
+    },
+    "logistic": {
+      "recalibration": [
+        0.12825893090535914,
+        0.9275442759010872
+      ],
+      "thresholds": {
+        "value_return_0%": 0.5982593207461138,
+        "value_return_5%": 0.21714820892680542,
+        "value_return_10%": 0.008067881963831262,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.2669663749303288,
+        "capacity_10%": 0.2335689852527068,
+        "capacity_20%": 0.19739394703786997
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.33718131464825635,
+        0.5982593207461138,
+        1.01
+      ]
+    },
+    "mlp": {
+      "recalibration": [
+        -0.012120170044185676,
+        0.8696075051775295
+      ],
+      "thresholds": {
+        "value_return_0%": 0.34352388281997687,
+        "value_return_5%": 0.25191161087131947,
+        "value_return_10%": 0.007484714561379819,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.2686265589394632,
+        "capacity_10%": 0.24083508770572912,
+        "capacity_20%": 0.20693792713156622
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.3291989035301987,
+        0.3422750548276644,
+        0.46575622206899
+      ]
+    },
+    "scorecard": {
+      "recalibration": [
+        0.18052607720824512,
+        0.9395536335688206
+      ],
+      "thresholds": {
+        "value_return_0%": 0.49562981193652583,
+        "value_return_5%": 0.21679267508668754,
+        "value_return_10%": 0.03580566023083802,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.2607548952435561,
+        "capacity_10%": 0.2301259916565888,
+        "capacity_20%": 0.19755982813200243
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.29439171759527843,
+        0.49562981193652583,
+        1.01
+      ]
+    },
+    "grade_only": {
+      "recalibration": [
+        0.5358564501764563,
+        1.1415916001220914
+      ],
+      "thresholds": {
+        "value_return_0%": 0.32665806679709564,
+        "value_return_5%": 0.30956171852756176,
+        "value_return_10%": 0.05639400216779317,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.26474904247397374,
+        "capacity_10%": 0.26474904247397374,
+        "capacity_20%": 0.19897659501660186
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.32665806679709564,
+        0.32665806679709564,
+        0.32665806679709564
+      ]
+    },
+    "rate_only": {
+      "recalibration": [
+        1.0147257167629837,
+        1.2505662737548657
+      ],
+      "thresholds": {
+        "value_return_0%": 0.46316505864376695,
+        "value_return_5%": 0.298923374946449,
+        "value_return_10%": 0.057009335884557075,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.3087038534784318,
+        "capacity_10%": 0.2659866064963123,
+        "capacity_20%": 0.2111413369967758
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.3854375188137825,
+        0.46316505864376695,
+        0.46316505864376695
+      ]
+    },
+    "histgb_wide": {
+      "recalibration": [
+        0.35068352057243124,
+        1.0825253543767372
+      ],
+      "thresholds": {
+        "value_return_0%": 0.3980497192011601,
+        "value_return_5%": 0.22942248528317719,
+        "value_return_10%": 0.011381279206411188,
+        "break_even": 0.27502712124097867,
+        "capacity_5%": 0.3150067401276955,
+        "capacity_10%": 0.26994202503553866,
+        "capacity_20%": 0.21813401568315272
+      },
+      "main_threshold_bootstrap_5_50_95": [
+        0.3211714340817038,
+        0.39818191566084854,
+        0.4258674981981092
+      ]
+    }
+  },
+  "locked_at": "2026-12-24 01:43:37",
+  "sha256": {
+    "cohort.pkl": "b8a4cf550ce9e2337d307c3d31eb673f3af1b56a5f8314245ab04f36355478c0",
+    "02_models.joblib": "05bbcfb4db9a0d988afc1d13e98ee18aa6f2ec1a8f4078cd938c0bf5da7028a2",
+    "02b_mlp.joblib": "3e2b89955a50901b273882795c686227a249b4282c4b04ef5316e2e99d3e0137",
+    "03_histgb_wide.joblib": "db5a90c98cc7ac25edd96739c797111ae9d000c12a03091e2fed7d196a5919db"
+  },
+  "final_test_plan": {
+    "period": "Sep-Dec 2015, opened once",
+    "primary": "histgb minus logistic: ROC-AUC, Brier score (recalibrated) and value per loan at each model's main threshold",
+    "secondary": "each model against scorecard, grade_only, rate_only and fund-all",
+    "calibration": "raw and recalibrated; mean gap, intercept, slope, by month",
+    "decision_curve": "net benefit at threshold probabilities 0.05 to 0.40",
+    "intervals": "95% percentile, 2000 paired loan-level resamples; training variability reported separately from step 02"
+  }
+}

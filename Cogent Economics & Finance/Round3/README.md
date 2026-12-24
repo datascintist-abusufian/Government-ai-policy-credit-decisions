@@ -17,10 +17,15 @@ Install the packages in `r3_outputs/requirements_lock.txt`, then run in this ord
 4. `python r3_03_calibrate_threshold.py`
 5. `python r3_04_final_test.py`
 6. `python r3_05_additional_analyses.py P2P_Macro_Data.dta`
+7. `python r3_07_unemployment_redesign.py P2P_Macro_Data.dta`
 
 Python 3.14.7, scikit-learn 1.9.0. Each script starts with a description of its
 rules. Step 04 opens the test period and refuses to run twice in the same folder.
-Step 05 holds analyses added after the test period was opened.
+Steps 05 and 07 hold analyses added after the test period was opened. Step 07 needs an
+internet connection: it downloads official state unemployment rates from the U.S. Bureau
+of Labor Statistics. The rates used are saved in `07_state_unemployment.csv`; it reuses
+that file if `07_source.json` is beside it. `r3_06_reproduce_and_package.py` repeats
+scripts 01 to 05 and compares every result table.
 
 ## Results
 `r3_outputs/` holds the summary tables behind the paper and `03_LOCKED_DESIGN.json`,
@@ -29,3 +34,4 @@ Running the scripts recreates them.
 
 ## Reproduction check
 A complete rerun in an empty folder on 24 December 2026, on the same computer, reproduced all 26 result tables to within 0.000001.
+Step 07 was added afterwards and was not part of that rerun.

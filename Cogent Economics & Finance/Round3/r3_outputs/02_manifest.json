@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "logistic": {
+      "C": 0.1
+    },
+    "histgb": {
+      "iters": 350,
+      "leaves": 8
+    },
+    "mlp": {
+      "layers": [
+        64,
+        32
+      ],
+      "alpha": 0.01
+    }
+  },
+  "selected": "histgb",
+  "carried_forward": [
+    "logistic",
+    "histgb"
+  ],
+  "rules": "Round 3, step 02: tune, compare and select models.\n\nUsage:  python r3_02_develop_models.py          (add --quick for a short trial run)\n\nReads r3_outputs/cohort.pkl. Only the \"train\" and \"select\" periods are used; the\ncalibrate, threshold and test loans are dropped as soon as the file is loaded.\n\nRULES FIXED BEFORE ANY MODEL IS FITTED\n  Tuning     mean ROC-AUC over four expanding-window folds inside the train\n             period; every fold is trained on earlier months than it is scored on.\n  Selection  highest ROC-AUC on Jan-Mar 2015. If the paired bootstrap 95%\n             interval for its lead over logistic regression includes zero,\n             logistic regression is selected as the simpler model.\n  Always     logistic and HistGB are both carried forward to recalibration.\n  Fitting    all preprocessing is fitted on the training rows of that fit only.\n",
+  "folds": [
+    [
+      "2013-03",
+      "2013-05"
+    ],
+    [
+      "2013-06",
+      "2013-08"
+    ],
+    [
+      "2013-09",
+      "2013-11"
+    ],
+    [
+      "2013-12",
+      "2014-02"
+    ]
+  ],
+  "seed": 42,
+  "quick": false,
+  "python": "3.14.7",
+  "sklearn": "1.9.0"
+}
