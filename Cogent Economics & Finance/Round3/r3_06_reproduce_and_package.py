@@ -24,8 +24,8 @@ NEEDS_DATA = {"r3_01_build_cohort.py", "r3_05_additional_analyses.py"}
 KEEP = {".csv", ".json", ".txt"}
 README = """# Round 3 analysis
 
-Code and summary results for *AI Governance for Credit Decisions: Accurate Risk
-Estimates and Limited Decision Value in Completed Peer-to-Peer Loans*.
+Code and summary results for *AI Governance in Credit Decisions: Why Accurate
+Risk Scores May Not Improve Peer-to-Peer Lending*.
 
 ## Data
 Download version 3 of the dataset (https://doi.org/10.17632/wb3ndt69gf.3) and place
